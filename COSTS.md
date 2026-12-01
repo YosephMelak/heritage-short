@@ -1,6 +1,6 @@
 # Measured Costs, Latency & Quotas
 
-> All execution metrics below are measured directly from `runs.jsonl` (`123` logged stage entries as of final assembly). All APIs ran strictly on zero-cost free tiers and local compute; commercial list-price equivalents reflect typical per-call/per-minute public cloud API rates for transparency.
+> All execution metrics below are measured directly from `runs.jsonl` (`125` logged stage entries as of final assembly). All APIs ran strictly on zero-cost free tiers and local compute; commercial list-price equivalents reflect typical per-call/per-minute public cloud API rates for transparency.
 
 ## 1. Per-Stage Measurements (From `runs.jsonl`)
 
@@ -11,8 +11,8 @@
 | **Reference & Keyframes** | `@cf/black-forest-labs/flux-2-klein-4b` (`28` API calls: `6` refs + `22` keyframes) & `user_curated` (`6`) | `34` | `330.22s` (`5.50 min`) | `11.79s` *(API only)* | ~`50–170` free images/day on Cloudflare Workers AI; `flux-2-klein-4b` uses fixed 4 steps + `multipart/form-data` (`input_image_0`) | \$0.00 | ~\$0.85 |
 | **Original Score** | `facebook/musicgen-small` (local CPU fallback after Kaggle `ACE-Step 1.5` job stalled `>67m` in `QUEUED`) | `3` candidates (`76.0s` each) + `2` selects | `2,119.42s` (`35.32 min`) | `706.47s` (`11.77 min`) | Kaggle GPU queue (`#452 -> #416`, `Draft Session Starting...` hang); Colab `No backend with GPU`; HF `Ace-Step-v1.5` button disabled (`interactive=False`) | \$0.00 | ~\$0.15 *(GPU equivalent)* |
 | **Moving Shots** | `ffmpeg-ken-burns` (`4x` supersampled `3840x2160` -> `1280x720`, `24 fps`) | `8` *(all shots; `wan22_kaggle_batch.py` also emitted)* | `60.88s` (`1.01 min`) | `7.61s` | Kaggle GPU queue `>90m`; laptop GPU (`MX450` `2 GB` VRAM) below `Wan 2.2` `12–24 GB` requirement | \$0.00 | ~\$0.80 *(if run on cloud T4/4090)* |
-| **Assembly (Radio + Final)** | `FFmpeg 9.1` (`radio_cut.mp4`, `film_9x16.mp4`, `film_16x9.mp4`) | `14` (`4` radio cuts, `10` dual final runs) | `729.66s` (`12.16 min`) | `10.28s` (radio) / `68.86s` (final) | Local Windows `Fontconfig` needed temporary `fonts.conf` isolation (`FAIL-07`); blurred `9:16` optimization (`270x480` -> `1080x1920`) | \$0.00 | \$0.00 (local) |
-| **Total Pipeline** | **All Stages Combined** | **`123`** | **`3,572.79s` (`59.55 min`)** | — | Zero paid billing attached; 100% free tier + local compute | **\$0.00** | **~\$2.27** |
+| **Assembly (Radio + Final)** | `FFmpeg 9.1` (`radio_cut.mp4`, `film_9x16.mp4`, `film_16x9.mp4`) | `16` (`4` radio cuts, `12` dual final runs) | `880.99s` (`14.68 min`) | `10.28s` (radio) / `69.99s` (final) | Local Windows `Fontconfig` needed temporary `fonts.conf` isolation (`FAIL-07`); blurred `9:16` optimization (`270x480` -> `1080x1920`); visible `Made with AI` end card (`EXP-16`) | \$0.00 | \$0.00 (local) |
+| **Total Pipeline** | **All Stages Combined** | **`125`** | **`3,724.12s` (`62.07 min`)** | — | Zero paid billing attached; 100% free tier + local compute | **\$0.00** | **~\$2.27** |
 
 ---
 

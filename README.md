@@ -2,7 +2,7 @@
 
 A reproducible, schema-driven AI short-film studio in code. Turning one validated contract ([storyboard.json](./storyboard.json)) into a **`74.71s`** Amharic-narrated cultural short film exported in both **`9:16` vertical** ([film_9x16.mp4](./outputs/final/film_9x16.mp4)) and **`16:9` horizontal** ([film_16x9.mp4](./outputs/final/film_16x9.mp4)), with burned-in English subtitles and a sidechain-ducked original nocturnal acoustic score (`-14.06 LUFS` / `-0.95 dBTP`).
 
-> **Ethics & Cost:** 100% fictional characters (`Umar`, `Dawit` — distinct from real Harar feeding families) voiced with synthetic Gemini TTS (`Kore`); **$0.00 API/GPU cash spend** across 123 logged pipeline operations (commercial list-price equivalent **~$2.27**). See [ETHICS.md](./ETHICS.md) and [COSTS.md](./COSTS.md).
+> **Ethics & Cost:** 100% fictional characters (`Umar`, `Dawit` — distinct from real Harar feeding families) voiced with synthetic Gemini TTS (`Kore`); **$0.00 API/GPU cash spend** across 125 logged pipeline operations (commercial list-price equivalent **~$2.27**). See [ETHICS.md](./ETHICS.md) and [COSTS.md](./COSTS.md).
 
 ---
 
@@ -52,10 +52,10 @@ python -m pipeline.run         # cascades downstream cache keys & rebuilds both 
 | Document | Purpose |
 | :--- | :--- |
 | [storyboard.json](./storyboard.json) & [schema/storyboard.schema.json](./schema/storyboard.schema.json) | Single-source-of-truth contract & schema |
-| [runs.jsonl](./runs.jsonl) | Append-only telemetry (`123` entries: timestamp, stage, shot, model, params, seed, latency) |
+| [runs.jsonl](./runs.jsonl) | Append-only telemetry (`125` entries: timestamp, stage, shot, model, params, seed, latency) |
 | [DESIGN.md](./DESIGN.md) | Audience, Harar Jugol research, 8-shot plan, User Test #1 & #2 notes, storyboard diffs |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Stage boundaries, SHA-256 caching, retry & fallback logic, dual-aspect composition |
-| [EXPERIMENTS.md](./EXPERIMENTS.md) | 15 structured `Hypothesis -> Change -> Result` engineering entries (`EXP-01`–`EXP-15`) |
+| [EXPERIMENTS.md](./EXPERIMENTS.md) | 16 structured `Hypothesis -> Change -> Result` engineering entries (`EXP-01`–`EXP-16`) |
 | [FAILURES.md](./FAILURES.md) | 7 real failure cases (`FAIL-01`–`FAIL-07`): quotas, TTS onset/pronunciation, GPU queues, Windows Fontconfig |
-| [COSTS.md](./COSTS.md) | Measured latency summary (`59.55 min` compute across 123 runs, **\$0.00** spent, **~\$2.27** commercial eq.) |
+| [COSTS.md](./COSTS.md) | Measured latency summary (`62.07 min` compute across 125 runs, **\$0.00** spent, **~\$2.27** commercial eq.) |
 | [ETHICS.md](./ETHICS.md) | Non-real-person consent verification, model licences, AI disclosure & provenance plan |

@@ -26,7 +26,7 @@
 
 ## 3. AI Labelling & Provenance Plan
 
-- **In-film closing card:** Clean 2.5-second closing card displaying *"Thank you for watching — Keeper of the Hyenas: A Night in Harar"* (relying on the platform AI-generated content label and repository disclosures per creator aesthetic direction).
+- **In-film closing card:** 2.5-second closing card displaying *"Thank you for watching — Keeper of the Hyenas: A Night in Harar"* together with a prominent visible ***"Made with AI"*** disclosure and model-stack credit (`Gemini TTS / FLUX.2 / MusicGen / FFmpeg`) at the end of both `9:16` and `16:9` exports (`EXP-16`).
 - **Platform disclosure:** Switch **ON** the platform's AI-generated content label when publishing publicly.
 - **Provenance metadata:** Preserve watermarks and provenance metadata (**SynthID**, **C2PA**) intact wherever supported by models/tools.
 

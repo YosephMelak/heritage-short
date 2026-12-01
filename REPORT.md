@@ -2,7 +2,7 @@
 
 > **Repository:** https://github.com/YosephMelak/heritage-short  
 > **Pipeline Command:** `python -m pipeline.run` *(or `make film`)*  
-> **Runtime Status:** `74.71s` (`9:16` `9.09 MB` & `16:9` `13.10 MB`, `-14.06 LUFS` / `-0.95 dBTP`), **$0.00 API/GPU spend** across 123 logged runs.
+> **Runtime Status:** `74.71s` (`9:16` `9.09 MB` & `16:9` `13.11 MB`, `-14.06 LUFS` / `-0.95 dBTP`), **$0.00 API/GPU spend** across 125 logged runs.
 
 ---
 
@@ -27,7 +27,7 @@ Before generating images or video, I assembled a black-screen audio-only Radio C
 ### Creator Self-Review & User Test #2 — Near-Final Exports (`3` Slack Reviewers)
 Reviewing the initial `1080x1920` vertical export and sharing the near-final cut on Slack produced three concrete outcomes (`EXP-14`, `EXP-15`):
 1. **Full-Frame `9:16` Layout (`EXP-14`):** Center/pan cropping `16:9` wide two-shots (`shot_01`, `shot_04`, `shot_07`, `shot_08`) still clipped Elder Umar, Dawit, or the hyenas at wide instants. Switching `9:16` to a **Full-Frame Blurred-Atmosphere Cinema Layout** kept 100% of the wide scene centered (`1080x608` over dimmed Gaussian-blurred nocturnal fill) and placed burned-in subtitles cleanly **below** the image (`MarginV=52`).
-2. **Closing Card (`EXP-14`):** Per creator aesthetic direction on the closing card, `"Made with AI"` was removed from the in-frame `2.5s` card (showing `Thank you for watching` + title), relying on the platform's AI-generated content label toggle when publishing.
+2. **AI Disclosure End Card (`EXP-14` -> `EXP-16`):** While `EXP-14` initially removed in-frame `"Made with AI"` text in favor of platform disclosure toggles, assessment review flagged the missing AI disclosure end card (`EXP-16`), so `pipeline/assemble.py` now renders `Thank you for watching`, the film title, **`Made with AI`**, and **`Gemini TTS / FLUX.2 / MusicGen / FFmpeg`** across the `2.5s` closing card in both `9:16` (`9.09 MB`) and `16:9` (`13.11 MB`).
 3. **User Test #2 Slack Feedback (`DESIGN.md` Section 6):**
    - **Tester 1 (Slack reviewer):** Asked why the opening didn't show the film title in both Amharic and English (*"At the start of the video, why aren't we seeing the title of the story in both Amharic and English?"*). I updated `pipeline/assemble.py` (`EXP-15`) to render a `0.25s–4.25s` fade-in/out bilingual opening title (`Keeper of the Hyenas: A Night in Harar` via `arial.ttf` + `የጅቦቹ ጠባቂ፡ አንድ ምሽት በሐረር` via `nyala.ttf`) and re-exported both videos (`9.09 MB` `9:16`, `13.10 MB` `16:9`).
    - **Tester 2 & Tester 3 (Slack reviewers):** Both reviewed the near-final export and raised no additional issues or change requests, confirming audio clarity, subtitles, and visual framing were ready for release.
@@ -57,7 +57,7 @@ Two intertwined failure chains tested the pipeline hardest (`FAIL-01` through `F
 Because Amharic TTS quality varies sharply across models and orthography, I turned our narration debugging into a measured **Amharic TTS Prosody & Multi-Provider Resilience Study** across **52 logged Gemini TTS calls** (`EXP-02`, `EXP-03`, `EXP-12`, `COSTS.md`):
 - Quantified how separating `speechMetadata.style` halved `shot_03` latency/pause bloat (`16.12s -> 7.42s`).
 - Identified two reproducible Amharic failure classes in neural TTS: labialized Ge'ez characters (`ሿ`) and word-initial `0ms` ejective softening (`ጠ` in `ጠባቂውም`), proving that brief natural vocal lead-ins + punctuation commas (`"እርሱም፣ ጠባቂውም፣"`) restore crisp ejective pronunciation without altering voice or meaning.
-- Benchmarked real end-to-end free-tier limits (`123` runs, **$0.00** cash spend, **59.55 min** total compute across Gemini, Cloudflare Workers AI, and local FFmpeg/PyTorch fallback).
+- Benchmarked real end-to-end free-tier limits (`125` runs, **$0.00** cash spend, **62.07 min** total compute across Gemini, Cloudflare Workers AI, and local FFmpeg/PyTorch fallback).
 
 ---
 

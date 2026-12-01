@@ -438,7 +438,7 @@ def _render_aspect_export(
         )
         fitted_clips.append(fitted)
 
-    # Append clean 2.5s closing end card
+    # Append clean 2.5s closing end card with visible AI disclosure
     end_card = TEMP_DIR / f"{tag}_endcard.mp4"
     escaped_title = title_en.replace(":", "\\:").replace("'", "\\'")
     _run_ffmpeg(
@@ -451,9 +451,13 @@ def _render_aspect_export(
             "-vf",
             (
                 f"drawtext={font_opt}text='Thank you for watching':fontcolor=white:fontsize={44 if width < height else 48}:"
-                "x=(w-text_w)/2:y=(h-text_h)/2-34,"
+                "x=(w-text_w)/2:y=(h-text_h)/2-64,"
                 f"drawtext={font_opt}text='{escaped_title}':fontcolor=#cccccc:fontsize={26 if width < height else 30}:"
-                "x=(w-text_w)/2:y=(h-text_h)/2+28"
+                "x=(w-text_w)/2:y=(h-text_h)/2-6,"
+                f"drawtext={font_opt}text='Made with AI':fontcolor=#f4d58d:fontsize={26 if width < height else 28}:"
+                "x=(w-text_w)/2:y=(h-text_h)/2+56,"
+                f"drawtext={font_opt}text='Gemini TTS / FLUX.2 / MusicGen / FFmpeg':fontcolor=#94a3b8:fontsize={18 if width < height else 20}:"
+                "x=(w-text_w)/2:y=(h-text_h)/2+96"
             ),
             "-c:v",
             "libx264",
